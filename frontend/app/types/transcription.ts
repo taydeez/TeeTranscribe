@@ -1,5 +1,5 @@
 export type UploadTicket = { upload_url: string; audio_url: string; audio_storage_path: string; headers: Record<string, string> }
-export type TranscriptionSubmission = { id: string; status: string; message: string }
+export type TranscriptionSubmission = { id: string; folderId: string; status: string; message: string }
 export type TranscriptionExportVariant = 'plain' | 'speakers'
 export type TranscriptionExport = { id: string; format: 'pdf' | 'txt' | 'docx'; variant?: TranscriptionExportVariant; status: 'pending' | 'failed' | 'completed'; downloadUrl: string | null }
 export type TranscriptSegment = { start: number; end: number; speaker: string | null; text: string; confidence: number | null }
