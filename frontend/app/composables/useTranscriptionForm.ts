@@ -26,6 +26,7 @@ export function useTranscriptionForm() {
   const error = ref('')
   const requestId = ref('')
   const uploadedUrl = ref('')
+  const submittedFolderId = ref('')
   let audioStoragePath: string | undefined
 
   const uploadLimit = computed(() => '5 GB')
@@ -54,7 +55,7 @@ export function useTranscriptionForm() {
   })
 
   function resetResult() {
-    error.value = ''; requestId.value = ''; uploadedUrl.value = ''; audioStoragePath = undefined
+    error.value = ''; requestId.value = ''; submittedFolderId.value = ''; uploadedUrl.value = ''; audioStoragePath = undefined
     progress.value = 0; stage.value = 'idle'; pricing.reset()
   }
 
@@ -150,7 +151,7 @@ export function useTranscriptionForm() {
       const response = await useAuthenticatedFetch<TranscriptionSubmission>('/api/transcribe', {
         method: 'POST', retry: 0, body: { quote_id: quote.id, ...(folderId.value ? { folder_id: folderId.value } : {}), ...(name.value.trim() ? { name: name.value.trim() } : {}) },
       })
-      requestId.value = response.id; stage.value = 'done'
+      requestId.value = response.id; submittedFolderId.value = response.folderId; stage.value = 'done'
       if (source.value !== 'url') {
         try { await resumable.acknowledge() }
         catch { resumable.notice.value = 'Submitted successfully. Could not clear this browser’s saved upload.' }
@@ -181,5 +182,5 @@ export function useTranscriptionForm() {
     catch (failure: unknown) { error.value = failure instanceof Error ? failure.message : 'Could not cancel the saved upload.' }
   }
 
-  return { source, file, pastedUrl, language, name, folderId, folders, foldersLoading, stage, progress, duration, busy, canSubmit, sizeLabel, durationLabel, submitLabel, error, requestId, uploadedUrl, uploadLimit, resumable, quote: pricing.quote, refreshPrice, cancelUpload, discardUpload, chooseSource, selectFile, clearFile, loadFolders, submit }
+  return { source, file, pastedUrl, language, name, folderId, submittedFolderId, folders, foldersLoading, stage, progress, duration, busy, canSubmit, sizeLabel, durationLabel, submitLabel, error, requestId, uploadedUrl, uploadLimit, resumable, quote: pricing.quote, refreshPrice, cancelUpload, discardUpload, chooseSource, selectFile, clearFile, loadFolders, submit }
 }

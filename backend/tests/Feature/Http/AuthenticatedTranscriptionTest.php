@@ -29,16 +29,20 @@ beforeEach(function () {
 
 test('owns the transcription from the quote regardless of submitted identity', function () {
     $other = User::factory()->create();
-    $id = $this->postJson('/api/v1/transcribe', ['quote_id' => $this->quote['id'], 'user_id' => $other->id, 'guest_session_id' => (string) Str::uuid()])->assertAccepted()->json('id');
+    $response = $this->postJson('/api/v1/transcribe', ['quote_id' => $this->quote['id'], 'user_id' => $other->id, 'guest_session_id' => (string) Str::uuid()])->assertAccepted();
+    $id = $response->json('id');
     $record = Transcription::findOrFail($id);
     expect($record->user_id)->toBe($this->user->id)->and($record->guest_session_id)->toBeNull();
     expect($record->folders()->sole()->name)->toBe(now()->format('F j, Y'));
+    $response->assertJsonPath('folderId', $record->folders()->sole()->id);
 });
 
 test('attaches a paid transcription to the selected owned folder', function () {
     $folder = Folder::create(['user_id' => $this->user->id, 'name' => 'Interviews']);
-    $id = $this->postJson('/api/v1/transcribe', ['quote_id' => $this->quote['id'], 'folder_id' => $folder->id])->assertAccepted()->json('id');
+    $id = $this->postJson('/api/v1/transcribe', ['quote_id' => $this->quote['id'], 'folder_id' => $folder->id])->assertAccepted()->assertJsonPath('folderId', $folder->id)->json('id');
     expect($folder->transcriptions()->sole()->id)->toBe($id);
+    $this->postJson('/api/v1/transcribe', ['quote_id' => $this->quote['id']])->assertAccepted()
+        ->assertJsonPath('id', $id)->assertJsonPath('folderId', $folder->id);
 });
 
 test('rejects another users folder without reserving credits', function () {

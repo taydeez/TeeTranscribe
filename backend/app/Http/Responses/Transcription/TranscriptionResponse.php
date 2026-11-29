@@ -29,9 +29,9 @@ final class TranscriptionResponse extends ApiResponse
         ];
     }
 
-    public function created(Transcription $record): JsonResponse
+    public function created(Transcription $record, string $folderId): JsonResponse
     {
-        return $this->json(['id' => $record->id, 'status' => $record->status, 'message' => 'File queued for transcription.'], 202);
+        return $this->json(['id' => $record->id, 'folderId' => $folderId, 'status' => $record->status, 'message' => 'File queued for transcription.'], 202);
     }
 
     public function updated(Transcription $record): JsonResponse

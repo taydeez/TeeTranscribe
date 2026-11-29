@@ -34,7 +34,10 @@ function drop(event: DragEvent) {
 
 async function submit() {
   const id = await form.submit()
-  if (id) emit('submitted', id)
+  if (id) {
+    emit('submitted', id)
+    if (form.submittedFolderId.value) await navigateTo(`/dashboard/transcriptions/${encodeURIComponent(form.submittedFolderId.value)}`)
+  }
 }
 
 onMounted(() => {

@@ -1571,7 +1571,7 @@
     {
       "name": "Confirm transcription in today’s folder",
       "request": {
-        "description": "Requires authentication and a ready, unexpired owned billing quote. Reserves credits atomically and reuses the same transcription when retried. Set folder_id to an owned folder or null for today’s folder. Optional name (up to 255 characters) sets the transcription title and PDF/TXT download names; omitted or blank uses the source filename. Task admission may return 429 when the customer overall or activity concurrency limit is reached, or 503 when admission locking is unavailable. Rejected admission does not reserve credits or enqueue processing; retry the same quote after capacity is available.",
+        "description": "Requires authentication and a ready, unexpired owned billing quote. Reserves credits atomically and reuses the same transcription when retried. Set folder_id to an owned folder or null for today’s folder. Optional name (up to 255 characters) sets the transcription title and PDF/TXT download names; omitted or blank uses the source filename. The 202 response includes id, folderId, status and message. Use folderId to open /dashboard/transcriptions/{folderId}; it is the actual attached folder, including on idempotent retries. Task admission may return 429 when the customer overall or activity concurrency limit is reached, or 503 when admission locking is unavailable. Rejected admission does not reserve credits or enqueue processing; retry the same quote after capacity is available.",
         "method": "POST",
         "header": [
           {
@@ -1608,7 +1608,7 @@
     {
       "name": "Confirm transcription in selected folder",
       "request": {
-        "description": "Requires authentication and a ready, unexpired owned billing quote. Reserves credits atomically and reuses the same transcription when retried. Set folder_id to an owned folder or null for today’s folder. Optional name (up to 255 characters) sets the transcription title and PDF/TXT download names; omitted or blank uses the source filename. Task admission may return 429 when the customer overall or activity concurrency limit is reached, or 503 when admission locking is unavailable. Rejected admission does not reserve credits or enqueue processing; retry the same quote after capacity is available.",
+        "description": "Requires authentication and a ready, unexpired owned billing quote. Reserves credits atomically and reuses the same transcription when retried. Set folder_id to an owned folder or null for today’s folder. Optional name (up to 255 characters) sets the transcription title and PDF/TXT download names; omitted or blank uses the source filename. The 202 response includes id, folderId, status and message. Use folderId to open /dashboard/transcriptions/{folderId}; it is the actual attached folder, including on idempotent retries. Task admission may return 429 when the customer overall or activity concurrency limit is reached, or 503 when admission locking is unavailable. Rejected admission does not reserve credits or enqueue processing; retry the same quote after capacity is available.",
         "method": "POST",
         "header": [
           {
