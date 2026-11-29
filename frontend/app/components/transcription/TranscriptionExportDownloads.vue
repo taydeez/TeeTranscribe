@@ -46,7 +46,7 @@ async function prepare() {
           <span><strong class="block text-sm uppercase">Download {{ download.format }}</strong><small class="block text-xs text-slate-500" role="status">{{ download.working ? 'Generating your file…' : download.item?.status === 'failed' ? 'Generation failed' : 'Not available yet' }}</small></span>
           <span v-if="download.working" class="size-5 shrink-0 rounded-full border-2 border-indigo-200 border-t-indigo-600 motion-safe:animate-spin" aria-hidden="true" />
         </button>
-        <PrivacyDeleteAction v-if="download.item?.downloadUrl" placement="corner" resource-type="transcription" :resource-id="transcription.id" scope="generated" :category="download.format" :name="transcription.name" :label="`Delete ${download.format.toUpperCase()} files`" :disabled="preparing" @accepted="requested" @completed="completed" />
+        <PrivacyDeleteAction v-if="download.item?.downloadUrl" placement="file" resource-type="transcription" :resource-id="transcription.id" scope="generated" :category="download.format" :name="transcription.name" :label="`Delete ${download.format.toUpperCase()} files`" :disabled="preparing" @accepted="requested" @completed="completed" />
       </div>
     </div>
   </div>
